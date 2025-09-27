@@ -1,0 +1,137 @@
+-- // Haohup Intro + Menu
+local TweenService = game:GetService("TweenService")
+
+-- Intro GUI
+local gui = Instance.new("ScreenGui")
+gui.IgnoreGuiInset = true
+gui.ResetOnSpawn = false
+gui.Name = "HaohupIntro"
+gui.Parent = game:GetService("CoreGui")
+
+local frame = Instance.new("Frame")
+frame.Size = UDim2.new(1, 0, 1, 0)
+frame.BackgroundTransparency = 1
+frame.Parent = gui
+
+-- 3 gạch
+local bars = {}
+for i = 1, 3 do
+    local bar = Instance.new("Frame")
+    bar.Size = UDim2.new(0, 0, 0, 6)
+    bar.Position = UDim2.new(0.5, -45 + (i-1)*30, 0.5, -20)
+    bar.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+    bar.BorderSizePixel = 0
+    bar.Parent = frame
+    bars[i] = bar
+end
+
+-- Chữ Haohup
+local title = Instance.new("TextLabel")
+title.Size = UDim2.new(0, 200, 0, 30)
+title.Position = UDim2.new(0.5, -100, 0.5, 10)
+title.BackgroundTransparency = 1
+title.Text = ""
+title.TextColor3 = Color3.fromRGB(255, 255, 255)
+title.Font = Enum.Font.GothamBold
+title.TextSize = 20
+title.TextTransparency = 0
+title.Parent = frame
+
+-- Animation gạch
+for i, bar in ipairs(bars) do
+    task.delay((i-1)*0.2, function()
+        TweenService:Create(bar, TweenInfo.new(0.4, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
+            Size = UDim2.new(0, 20, 0, 6)
+        }):Play()
+    end)
+end
+
+-- Text hiện từng ký tự
+local textToShow = "Haohup"
+task.delay(0.8, function()
+    for i = 1, #textToShow do
+        title.Text = string.sub(textToShow, 1, i)
+        task.wait(0.15)
+    end
+end)
+
+-- Sau 3 giây thì intro biến mất rồi chạy menu
+task.delay(3, function()
+    for _, bar in ipairs(bars) do
+        TweenService:Create(bar, TweenInfo.new(0.6), {BackgroundTransparency = 1}):Play()
+    end
+    TweenService:Create(title, TweenInfo.new(0.6), {TextTransparency = 1}):Play()
+    task.wait(1)
+    gui:Destroy()
+
+    -- BẮT ĐẦU MENU
+    local OrionLib = loadstring(game:HttpGet("https://raw.githubusercontent.com/shlexware/Orion/main/source"))()
+
+    local Window = OrionLib:MakeWindow({Name = "Haohup", HidePremium = false, SaveConfig = true, ConfigFolder = "dxl_bf"})
+
+    local Tab = Window:MakeTab({
+        Name = "Skill by hao",
+        Icon = "rbxassetid://4483345998",
+        PremiumOnly = false
+    })
+
+    local Tab2 = Window:MakeTab({
+        Name = "Fix Lag by hao",
+        Icon = "rbxassetid://4483345998",
+        PremiumOnly = false
+    })
+
+    local Tab3 = Window:MakeTab({
+        Name = "Nhân vật by hao",
+        Icon = "rbxassetid://4483345998",
+        PremiumOnly = false
+    })
+
+    Tab:AddButton({
+        Name = "insant lethal dash haodz",
+        Callback = function()
+            repeat task.wait() until game:IsLoaded()
+            loadstring(game:HttpGet("https://raw.githubusercontent.com/Cyborg883/InstantLethal/refs/heads/main/Protected_5983112998592296.lua"))()
+        end
+    })
+
+    Tab:AddButton({
+        Name = "Kiba",
+        Callback = function()
+            repeat task.wait() until game:IsLoaded()
+            loadstring(game:HttpGet("https://raw.githubusercontent.com/MerebennieOfficial/ExoticJn/refs/heads/main/Kibav4"))()
+        end
+    })
+
+    Tab:AddButton({
+        Name = "Fake Dash by haodz",
+        Callback = function()
+            repeat task.wait() until game:IsLoaded()
+            loadstring(game:HttpGet("https://raw.githubusercontent.com/Cyborg883/FakeDash/refs/heads/main/Protected_5833389828844912.lua"))()
+        end
+    })
+
+    Tab:AddButton({
+        Name = "Oreo by hao",
+        Callback = function()
+            repeat task.wait() until game:IsLoaded()
+            loadstring(game:HttpGet("https://raw.githubusercontent.com/Cyborg883/OreoTech/refs/heads/main/Protected_6856895483929371.lua"))()
+        end
+    })
+
+    Tab2:AddButton({
+        Name = "Fix Lag 1",
+        Callback = function()
+            repeat task.wait() until game:IsLoaded()
+            loadstring(game:HttpGet("https://raw.githubusercontent.com/CasperFlyModz/discord.gg-rips/main/FPSBooster.lua"))()
+        end
+    })
+
+    Tab3:AddButton({
+        Name = "NV1",
+        Callback = function()
+            repeat task.wait() until game:IsLoaded()
+            loadstring(game:HttpGet("https://raw.githubusercontent.com/skibiditoiletfan2007/BaldyToSorcerer/refs/heads/main/LatestV2.lua"))()
+        end
+    })
+end)
